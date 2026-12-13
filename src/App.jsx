@@ -1,12 +1,12 @@
 
 
 import { BrowserRouter ,Routes,Route} from "react-router-dom";
-import Body from "./body.jsx";
-import Login from "./login.jsx";
-import Profile from "./profile.jsx";
+import Body from "./componenets/body.jsx";
+import Login from "./componenets/login.jsx";
+import Profile from "./componenets/profile.jsx";
 import { Provider } from "react-redux";
-import appstore from "../utils/appstore.js";
-import Feed from "./feed.jsx";
+import appstore from "./utils/appstore.js";
+import Feed from "./componenets/feed.jsx";
 function App() {
  
 

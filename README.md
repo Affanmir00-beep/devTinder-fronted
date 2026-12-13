@@ -62,3 +62,5 @@ WE DISPATCH AN ACTION TO ADD DATA TO OUR REDUX STORE  USEDISPATCH IS A HOOK
 //login and see if our data is coming poroperly in store
 // navbar should update as soon as user loged in
 // refactor our code ot ocnstants.js in utils and make compoennets folder and moved all componenes in it
+// we should not be able to access other routes without getting autheenticated
+//if toke is not presetn redirect user to login page

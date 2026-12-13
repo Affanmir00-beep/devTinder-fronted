@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
 
 
 
@@ -21,9 +22,9 @@ const Navbar = () => {
             <span className="grid size-9 place-items-center rounded-xl bg-orange-100 text-xl" aria-hidden="true">
               😳
             </span>
-            <span className="text-lg font-black tracking-tight sm:text-xl">
+            <Link to="/" className="text-lg font-black tracking-tight sm:text-xl">
               DEV<span className="text-indigo-600">TINDER</span>
-            </span>
+            </Link>
           </a>
         </div>
 
@@ -73,12 +74,12 @@ const Navbar = () => {
               className="menu menu-sm dropdown-content z-30 mt-3 w-52 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl"
             >
               <li>
-                <a className="rounded-xl py-2.5 font-medium text-slate-700">
+                <Link to="/profile" className="rounded-xl py-2.5 font-medium text-slate-700">
                   Profile
-                </a>
+                </Link>
               </li>
-              <li><a className="rounded-xl py-2.5 font-medium text-slate-700">Settings</a></li>
-              <li><a className="rounded-xl py-2.5 font-medium text-rose-600">Logout</a></li>
+              <li><Link to="/settings" className="rounded-xl py-2.5 font-medium text-slate-700">Settings</Link></li>
+              <li><Link to="/logout" className="rounded-xl py-2.5 font-medium text-rose-600">Logout</Link></li>
             </ul>
           </div>
         )}
