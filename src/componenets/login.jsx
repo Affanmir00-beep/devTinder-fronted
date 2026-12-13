@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { BASE_URL } from '../utils/constants.js'
 const Login = () => {
   const [emailId, setEmailId] = useState('affan14@gmail.com')
+  const[error, setError] = useState(null)
   const [password, setPassword] = useState('Affan@12345')
   const dispatch = useDispatch() // this is a hook from react-redux which we can use to dispatch actions to the store. we can use this dispatch function to dispatch actions to the store and we can use the state from the store to show the user if the login is successful or not. we can also use this dispatch function to update the state in the store and we can use this state to show the user if the login is successful or not.
   // here we sue hook knowns as use state to create a state variable for email and password and we can use this state variable to store the value of email and password and we can use this value to send it to the server for authentication.
@@ -21,18 +22,13 @@ const Login = () => {
         withCredentials: true
       })
       dispatch(adduser(res.data.user)) // here we are dispatching the action to the store and we can use this action to update the state in the store and we can use this state to show the user if the login is successful or not.
-      console.log('Login successful:', res.status, res.data.message)
+      console.log('Login successful:', res.status, res.data.message,)
       navigate('/')
     } catch (error) {
-      if (axios.isAxiosError(error)) {
-        console.error(
-          'Login request failed:',
-          error.response?.status,
-          error.response?.data ?? error.message,
-        )
-      } else {
-        console.error('Unexpected error while logging in:', error)
-      }
+     
+        setError(error.response?.data?.message || 'Login failed. Please try again.')
+    
+      
     }
   }
 
@@ -69,7 +65,9 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
+
           <div className="card-actions justify-end">
+            {error && <p className="text-error">{error}</p>}
             <button type="button" className="btn btn-primary" onClick={handleLogin}>
               Login
             </button>
