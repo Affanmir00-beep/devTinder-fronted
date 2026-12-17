@@ -65,4 +65,7 @@ WE DISPATCH AN ACTION TO ADD DATA TO OUR REDUX STORE  USEDISPATCH IS A HOOK
 // we should not be able to access other routes without getting autheenticated
 //if toke is not presetn redirect user to login page
 //logout
-//profile
+//get the feed and add th feed in store
+//build the user acrd on the feed
+//edit profile feature
+//see all my connections

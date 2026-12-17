@@ -7,6 +7,8 @@ import Profile from "./componenets/profile.jsx";
 import { Provider } from "react-redux";
 import appstore from "./utils/appstore.js";
 import Feed from "./componenets/feed.jsx";
+import Connections from "./componenets/connections.jsx";
+import RequestReceived from "./componenets/requestreceived.jsx";
 function App() {
  
 
@@ -22,6 +24,8 @@ function App() {
     <Route path="/" element={<Feed />}/>
    <Route path="/Login" element={<Login/>}/>
     <Route path="/Profile" element={<Profile/>}/>
+    <Route path="/connections" element={<Connections />}/>
+     <Route path="/requestreceived" element={<RequestReceived />}/>
   </Route>
   {/* // this element will decide waht will render in this path */}
 </Routes>

@@ -6,30 +6,36 @@ import { addfeed } from '../utils/feedslice.js'
 import UserCard from './usercard.jsx'
 
 const Feed = () => {
-  const feed=useSelector((state) => state.feed);
-  console.log("feed",feed)
-  const dispatch=useDispatch();
-  const getfeed=async()=>{
-if(feed.length>0) return;
-try{
-       const res=await axios.get(BASE_URL+"/feed",{withCredentials:true})
-       console.log("feed data",res.data?.data)
-     dispatch(addfeed(res.data))
-}
-catch(err){
-  console.error("Error fetching feed:", err);
-}
+  const feed = useSelector((state) => state.feed)
+  const dispatch = useDispatch()
 
+  const getfeed = async () => {
+    if (feed.length > 0) return
 
+    try {
+      const res = await axios.get(`${BASE_URL}/feed`, { withCredentials: true })
+      console.log('feed data', res.data?.data)
+      dispatch(addfeed(res.data))
+    } catch (err) {
+      console.error('Error fetching feed:', err)
+    }
   }
-  useEffect(()=>{
-getfeed()
-  },[]);
+
+  useEffect(() => {
+    getfeed()
+  }, [])
+
   return feed?.length > 0 && (
-    <div className='flex w-full justify-center my-10'>
-       <UserCard user={feed[1]} />
-       {/*here  in user card we are passing the first user from the feed array to the user card component and in user card component we are displaying the user details and we can also use this user details to show the user if the login is successful or not. */}
-    </div>
+    <main className="mx-auto flex w-full max-w-7xl flex-col items-center px-4 py-8 sm:px-6 lg:px-8">
+      <header className="mb-8 w-full max-w-3xl border-b border-slate-200 pb-5 text-center">
+        <p className="text-xs font-bold uppercase text-indigo-700">Discover</p>
+        <h1 className="mt-1 text-3xl font-bold text-slate-950">People in your community</h1>
+        <p className="mt-2 text-sm text-slate-600">Profiles selected for you.</p>
+      </header>
+      <div className="w-full max-w-[22rem]">
+        <UserCard user={feed[2]} />
+      </div>
+    </main>
   )
 }
 

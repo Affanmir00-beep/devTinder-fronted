@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
-const UserCard = ({ user }) => {
-  const { firstname, lastname, age, gender, height, skills, photoUrl, photourl, bio } = user
+const UserCard = ({ user, showActions = true }) => {
+  const { firstname, lastname, age, gender, height, skills, photoUrl, photourl } = user
+  const bio = user.bio ?? user.about
   const fallbackUrl = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80'
   const [imageUrl, setImageUrl] = useState(photoUrl || photourl)
   const initials = `${firstname?.[0] ?? ''}${lastname?.[0] ?? ''}`.toUpperCase()
@@ -11,7 +12,7 @@ const UserCard = ({ user }) => {
   }, [photoUrl, photourl])
 
   return (
-    <article className="card w-[22rem] overflow-hidden border border-slate-200 bg-base-100 shadow-xl">
+    <article className="card w-full overflow-hidden border border-slate-200 bg-base-100 shadow-xl">
       <figure className="relative h-72 overflow-hidden bg-slate-100">
         {imageUrl ? (
           <img
@@ -57,14 +58,16 @@ const UserCard = ({ user }) => {
           </div>
         )}
 
-        <div className="card-actions mt-2 grid grid-cols-2 gap-3">
-          <button type="button" className="btn btn-ghost border-slate-200 text-slate-600">
-            Ignore
-          </button>
-          <button type="button" className="btn border-indigo-600 bg-indigo-600 text-white hover:border-indigo-700 hover:bg-indigo-700">
-            Send Request
-          </button>
-        </div>
+        {showActions && (
+          <div className="card-actions mt-2 grid grid-cols-2 gap-3">
+            <button type="button" className="btn btn-ghost border-slate-200 text-slate-600">
+              Ignore
+            </button>
+            <button type="button" className="btn border-indigo-600 bg-indigo-600 text-white hover:border-indigo-700 hover:bg-indigo-700">
+              Send Request
+            </button>
+          </div>
+        )}
       </div>
     </article>
   )
