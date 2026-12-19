@@ -101,11 +101,10 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/requestreceived" className="rounded-xl py-2.5 font-medium text-slate-700">
+                <Link to="/request" className="rounded-xl py-2.5 font-medium text-slate-700">
                   Requests received
                 </Link>
               </li>
-              <li><Link to="/settings" className="rounded-xl py-2.5 font-medium text-slate-700">Settings</Link></li>
               <li>
                 <button
                   type="button"

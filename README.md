@@ -69,3 +69,4 @@ WE DISPATCH AN ACTION TO ADD DATA TO OUR REDUX STORE  USEDISPATCH IS A HOOK
 //build the user acrd on the feed
 //edit profile feature
 //see all my connections
+// cretaed a page to see my connection requests

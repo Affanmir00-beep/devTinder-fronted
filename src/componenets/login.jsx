@@ -5,7 +5,7 @@ import { adduser } from '../utils/userslice.js'
 import { useNavigate } from 'react-router-dom' 
 import { BASE_URL } from '../utils/constants.js'
 const Login = () => {
-  const [emailId, setEmailId] = useState('affan14@gmail.com')
+  const [emailId, setEmailId] = useState('affan1@gmail.com')
   const[error, setError] = useState(null)
   const [password, setPassword] = useState('Affan@12345')
   const dispatch = useDispatch() // this is a hook from react-redux which we can use to dispatch actions to the store. we can use this dispatch function to dispatch actions to the store and we can use the state from the store to show the user if the login is successful or not. we can also use this dispatch function to update the state in the store and we can use this state to show the user if the login is successful or not.
